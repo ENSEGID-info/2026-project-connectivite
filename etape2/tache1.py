@@ -1,3 +1,3 @@
-def calculer_minimum(donnees):
-    """Exemple : renvoie la plus petite valeur d'une liste."""
-    return min(donnees)
+def raster_amont(donnee):
+    return len(donnee)
+
