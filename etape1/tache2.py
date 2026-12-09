@@ -1,8 +1,9 @@
 #Léa
 import rasterio
+from pathlib import Path
 import geopandas as gpd
 
-def charger_mnt(chemin):
+def convertir_mnt(chemin):
     
     rasterio.open()
     
