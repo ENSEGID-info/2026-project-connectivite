@@ -1,21 +1,21 @@
-"""Étape 2 : traitement ou analyse des données.
 
-Ce fichier enchaîne les tâches du sous-groupe 2.
-Renommez tache1.py, tache2.py, tache3.py selon ce qu'ils font,
-et mettez à jour les imports ci-dessous.
-"""
+from .tache1 import lire_grilles
+from .tache1 import calculer_composante_amont
+from .tache1 import calculer_composante_aval
+from .tache1 import calculer_indice_connectivite
+from .tache1 import enregistrer_raster
+from .tache1 import afficher_carte_IC
+from .tache1 import afficher_histogramme_IC
 
-from .tache1 import calculer_minimum
-from .tache2 import calculer_maximum
-from .tache3 import calculer_moyenne
+def etape2_main():
+    ch = r"H:\\TD_info\\donnees\\donnees_vraies\\sorties_SG1"
+    ch2= r"H:\\TD_info\\donnees\\donnees_calculees\\sorties_SG2"
 
+    g = lire_grilles(ch)
+    d_up = calculer_composante_amont(g["pente"], g["W"], g["flow"], g["resolution"])
+    d_dn = calculer_composante_aval(g["flow"], g["pente"], g["W"], g["reseau"], g["resolution"])
+    ic = calculer_indice_connectivite(d_up, d_dn, g["reseau"])
 
-def etape2_main(donnees):
-    """Exécute l'étape 2 et renvoie les résultats sous forme de dictionnaire."""
-    print("Exécution de l'étape 2...")
-    resultats = {
-        "minimum": calculer_minimum(donnees),
-        "maximum": calculer_maximum(donnees),
-        "moyenne": calculer_moyenne(donnees),
-    }
-    return resultats
+    enregistrer_raster(ic, f"{ch2}/ic.tif", g["profil"])
+    afficher_carte_IC(ic, "ma vallée")
+    afficher_histogramme_IC(ic, "ma vallée")
