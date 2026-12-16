@@ -100,7 +100,8 @@ def afficher_histogramme_IC(indice_IC, nom_vallee, chemin_figure=None):
 
 
 if __name__ == "__main__":
-    ch = r"H:\TD_info\donnees\donnees_fausses\sorties_SG1"
+    ch = r"H:\\TD_info\\donnees\donnees_vraies\\sorties_SG1"
+    ch2= r"H:\\TD_info\\donnees\donnees_calcule\sorties_SG2"
 
     g = lire_grilles(ch)
     d_up = calculer_composante_amont(g["pente"], g["W"], g["flow"], g["resolution"])
@@ -111,5 +112,5 @@ if __name__ == "__main__":
     afficher_carte_IC(ic, "ma vallée")
     afficher_histogramme_IC(ic, "ma vallée")
    
-ch="H:\\TD_info\\donnees\\donnees_fausses\\sorties_SG1"
+ch="H:\\TD_info\\donnees\\donnees_vraies\\sorties_SG1"
 lire_grilles(ch)
